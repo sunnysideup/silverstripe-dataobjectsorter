@@ -2,6 +2,7 @@
 
 namespace Sunnysideup\DataObjectSorter;
 
+use RuntimeException;
 use Override;
 use SilverStripe\Control\Director;
 use SilverStripe\Control\HTTPResponse;
@@ -100,7 +101,7 @@ class DataObjectOneRecordUpdateController extends DataObjectSortBaseClass
 
         $formFields = $this->getFormFields($obj);
         if (! $formFields) {
-            user_error('Form Fields could not be Found', E_USER_ERROR);
+            throw new RuntimeException('Form Fields could not be Found');
         }
 
         $formFields->push(HiddenField::create('Table', 'Table', $this->SecureClassNameToBeUpdatedAsString()));

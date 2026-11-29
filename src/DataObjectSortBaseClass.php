@@ -2,6 +2,7 @@
 
 namespace Sunnysideup\DataObjectSorter;
 
+use RuntimeException;
 use Override;
 use SilverStripe\Model\List\PaginatedList;
 use SilverStripe\Forms\FormField;
@@ -193,18 +194,15 @@ class DataObjectSortBaseClass extends Controller implements PermissionProvider
                 if (isset($_POST['Field'])) {
                     $field = (string) $_POST['Field'];
                 }
-
                 if ($field && ! in_array($field, ['ID', 'ClassName', 'Created', 'LastEdited', 'Version', 'RecordID'], true) && $obj->hasDatabaseField($field)) {
                     $this->fieldToBeUpdated = $field;
 
                     return $field;
                 }
-
                 $className = $this->SecureClassNameToBeUpdated();
-                user_error($field . ' does not exist on ' . $className, E_USER_ERROR);
-            } else {
-                user_error('there is no class name specified', E_USER_ERROR);
+                throw new RuntimeException($field . ' does not exist on ' . $className);
             }
+            throw new RuntimeException('there is no class name specified');
         }
 
         return $this->fieldToBeUpdated;
@@ -218,13 +216,11 @@ class DataObjectSortBaseClass extends Controller implements PermissionProvider
         if (! $this->singletonToBeUpdated) {
             $className = $this->SecureClassNameToBeUpdated();
             if (class_exists($className)) {
-                if (! isset($this->objectCache[$className])) {
-                    $this->objectCache[$className] = $className::get()->setUseCache(true)->first();
-                }
+                $this->objectCache[$className] ??= $className::get()->setUseCache(true)->first();
 
                 $this->singletonToBeUpdated = $this->objectCache[$className];
             } else {
-                user_error('there is no table / classname specified', E_USER_ERROR);
+                throw new RuntimeException('there is no table / classname specified');
             }
         }
 
@@ -254,7 +250,7 @@ class DataObjectSortBaseClass extends Controller implements PermissionProvider
             if (class_exists($classNameString) && is_subclass_of($classNameString, DataObject::class)) {
                 $this->classNameToBeUpdated = $classNameString;
             } else {
-                user_error('Could not find className: ' . $classNameString, E_USER_ERROR);
+                throw new RuntimeException('Could not find className: ' . $classNameString);
             }
         }
 
@@ -390,7 +386,7 @@ class DataObjectSortBaseClass extends Controller implements PermissionProvider
         $recordId = $this->SecureRecordIdToBeUpdated();
         $obj = $className::get_by_id($recordId);
         if (! $obj) {
-            user_error('record could not be found!', E_USER_ERROR);
+            throw new RuntimeException('record could not be found!');
 
             return $this->permissionFailureStandard('Could not find record.');
         }
