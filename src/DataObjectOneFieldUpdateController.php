@@ -2,14 +2,16 @@
 
 namespace Sunnysideup\DataObjectSorter;
 
+use RuntimeException;
+use InvalidArgumentException;
+use SilverStripe\Model\List\ArrayList;
+use SilverStripe\Model\ArrayData;
 use SilverStripe\ORM\DataList;
-use SilverStripe\ORM\ArrayList;
 use SilverStripe\ORM\DataObject;
 use SilverStripe\Core\Convert;
 use SilverStripe\Security\Security;
 use SilverStripe\Security\SecurityToken;
 use SilverStripe\Versioned\Versioned;
-use SilverStripe\View\ArrayData;
 use Sunnysideup\DataObjectSorter\Api\DataObjectSorterRequirements;
 
 /**
@@ -165,10 +167,10 @@ class DataObjectOneFieldUpdateController extends DataObjectSortBaseClass
                                         updated to <i class="newValue">' . $newValueFancy . '</i><br />';
                                 }
                             } else {
-                                user_error('field does not exist', E_USER_ERROR);
+                                throw new RuntimeException('field does not exist');
                             }
                         } else {
-                            user_error(sprintf('could not find record: %s, %s ', $className, $id), E_USER_ERROR);
+                            throw new RuntimeException(sprintf('could not find record: %s, %s ', $className, $id));
                         }
                     }
                 }
@@ -179,11 +181,9 @@ class DataObjectOneFieldUpdateController extends DataObjectSortBaseClass
 
                 return $updateMessage;
             }
-
-            user_error(sprintf("data object specified: '%s' or id count: '", $className) . count($ids) . sprintf("' or newValue: '%s' is not valid", $newValue), E_USER_ERROR);
-        } else {
-            user_error('you need to be logged in to make the changes', E_USER_ERROR);
+            throw new RuntimeException(sprintf("data object specified: '%s' or id count: '", $className) . count($ids) . sprintf("' or newValue: '%s' is not valid", $newValue));
         }
+        throw new InvalidArgumentException('you need to be logged in to make the changes');
 
         return null;
     }

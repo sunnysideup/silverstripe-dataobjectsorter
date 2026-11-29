@@ -188,9 +188,8 @@ class DataObjectSorterController extends DataObjectSortBaseClass
         $obj = $this->SecureSingletonToBeUpdated();
         if ($obj) {
             return $obj->dodataobjectsort($request->requestVar('dos'));
-        } else {
-            user_error('Please make sure to provide a class to sort e.g. /dataobjectsorter/MyLongList - where MyLongList is the DataObject you want to sort.', E_USER_WARNING);
         }
+        user_error('Please make sure to provide a class to sort e.g. /dataobjectsorter/MyLongList - where MyLongList is the DataObject you want to sort.', E_USER_WARNING);
     }
 
     /**
