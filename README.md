@@ -8,13 +8,9 @@
 [![Monthly Downloads](https://poser.pugx.org/sunnysideup/dataobjectsorter/d/monthly)](https://packagist.org/packages/sunnysideup/dataobjectsorter)
 
 
-## Documentation
+## TL;DR
 
-
-
- * [Developer Docs](docs/en/INDEX.md)
- * [User Guide](docs/en/userguide.md)
- * [API Docs](http://docs.ssmods.com/sunnysideup/dataobjectsorter/classes.xhtml)
+Add `SS_SHOW_EDIT_ALL_LINKS` to your `.env` to allow super editing for db fields (use at your own risk!!!).
 
 
 ## Requirements
